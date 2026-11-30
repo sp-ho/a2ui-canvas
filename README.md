@@ -4,13 +4,18 @@ OOTO-Buddy is a demonstration **A2A agent** built with **Python, FastAPI, and A2
 
 The project demonstrates how an AI agent can return interactive A2UI surfaces—not just text—and use separate Canvas tabs to present different tools.
 
+### A2UI canvas
 ![a2ui](docs/img/a2ui_canvas_1.png)
 
+### OOTO-Buddy tab
 ![a2ui](docs/img/a2ui_canvas_2.png)
 
+### OOO confirmed
 ![a2ui](docs/img/a2ui_canvas_3.png)
 
+### Material flight card 
 ![a2ui](docs/img/a2ui_canvas_4.png)
+
 
 ## Features
 
