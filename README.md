@@ -1,8 +1,12 @@
 # OOTO-Buddy - A2UI Multi-Tab Canvas Agent
 
-OOTO-Buddy is a demonstration **A2A agent** built with **Python, FastAPI, and A2UI v0.9**. It is designed to run on **Google Cloud Run** and integrate with a **Gemini Enterprise** application as a custom agent.
+OOTO-Buddy is a demonstration AI agent built with FastAPI, A2A, and A2UI v0.9. It demonstrates how an AI agent can dynamically generate interactive user interfaces instead of returning only plain-text responses.
 
-The project demonstrates how an AI agent can return interactive A2UI surfaces—not just text—and use separate Canvas tabs to present different tools.
+The project currently supports a multi-tab Canvas experience in Google Gemini Enterprise, including an Out-of-Office Planner and a Flight Information Card.
+
+The backend is deployed on Google Cloud Run and exposes an A2A-compatible interface with A2UI payloads.
+
+The architecture is designed to be extensible: A2UI can be used with standalone frontend applications and integrated with agent orchestration frameworks such as LangGraph, Gemini Enterprise app etc.
 
 ### A2UI canvas
 ![a2ui](docs/img/a2ui_canvas_1.png)
@@ -31,10 +35,11 @@ The project demonstrates how an AI agent can return interactive A2UI surfaces—
   - Confirmation view.
 - **Material Flight Card** demonstrating another A2UI surface.
 - **Cloud Run deployment** using the container-provided `PORT` environment variable.
+- **Framework-independent UI concept**: Can be extended to support standalone applications using an A2UI-compatible renderer.
 
 The launcher also includes a Forms & Inputs entry as a demo placeholder; its complete interaction flow is not yet implemented.
 
-## Architecture
+## Current architecture - Gemini Enterprise
 
 ```text
                          User
@@ -73,6 +78,118 @@ The launcher also includes a Forms & Inputs entry as a demo placeholder; its com
                  Gemini Enterprise
                  renders Canvas UI
 ```
+
+## Extended architecture - LangGraph + A2UI
+
+A2UI can be combined with LangGraph to separate agent orchestration from UI generation.
+
++-----------------------------+
+|        Frontend             |
+|                             |
+| Gemini Enterprise / Angular |
+| A2UI Component Renderer     |
++--------------+--------------+
+               |
+               | User prompts / UI actions
+               |
++--------------v--------------+
+|        FastAPI              |
+|        API Layer            |
++--------------+--------------+
+               |
+               v
++-----------------------------+
+|        LangGraph            |
+|                             |
+|  Planner Node               |
+|  Tool Execution Node        |
+|  Response Node              |
+|  A2UI Generation Node       |
+|                             |
+|  State Management           |
+|  Conditional Routing        |
+|  Human-in-the-loop          |
++--------------+--------------+
+               |
+               v
++-----------------------------+
+|        Agent Services       |
+|                             |
+| Out-of-Office Planner       |
+| Flight Information          |
+| External APIs and Tools     |
++-----------------------------+
+
+
+## Portable architecture - Standalone frontend
+
+Extended architecture — LangGraph + A2UI
+
+A2UI can be combined with LangGraph to separate agent orchestration from UI generation.
+
++-----------------------------+
+|        Frontend             |
+|                             |
+| Gemini Enterprise / Angular |
+| A2UI Component Renderer     |
++--------------+--------------+
+               |
+               | User prompts / UI actions
+               |
++--------------v--------------+
+|        FastAPI              |
+|        API Layer            |
++--------------+--------------+
+               |
+               v
++-----------------------------+
+|        LangGraph            |
+|                             |
+|  Planner Node               |
+|  Tool Execution Node        |
+|  Response Node              |
+|  A2UI Generation Node       |
+|                             |
+|  State Management           |
+|  Conditional Routing        |
+|  Human-in-the-loop          |
++--------------+--------------+
+               |
+               v
++-----------------------------+
+|        Agent Services       |
+|                             |
+| Out-of-Office Planner       |
+| Flight Information          |
+| External APIs and Tools     |
++-----------------------------+
+
+## Portable architecture — Standalone frontend
+
+The same FastAPI backend can potentially serve multiple frontend applications.
+
+Angular Frontend
+       |
+       | A2A / REST / WebSocket
+       |
+FastAPI Backend
+       |
+       v
+A2UI Payload Generation
+       |
+       v
+Angular A2UI Renderer
+
+       Same backend can also serve
+
+Gemini Enterprise
+       |
+       v
+A2A Integration
+       |
+       v
+A2UI Canvas Renderer
+
 
 ### Protocol and catalog
 
