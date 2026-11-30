@@ -1,16 +1,16 @@
-# OOTO-Buddy — A2UI Multi-Tab Canvas Agent
+# OOTO-Buddy - A2UI Multi-Tab Canvas Agent
 
 OOTO-Buddy is a demonstration **A2A agent** built with **Python, FastAPI, and A2UI v0.9**. It is designed to run on **Google Cloud Run** and integrate with a **Gemini Enterprise** application as a custom agent.
 
 The project demonstrates how an AI agent can return interactive A2UI surfaces—not just text—and use separate Canvas tabs to present different tools.
 
-!(docs/img/a2ui_canvas_1.png)
+![a2ui](docs/img/a2ui_canvas_1.png)
 
-!(docs/img/a2ui_canvas_2.png)
+![a2ui](docs/img/a2ui_canvas_2.png)
 
-!(docs/img/a2ui_canvas_3.png)
+![a2ui](docs/img/a2ui_canvas_3.png)
 
-!(docs/img/a2ui_canvas_4.png)
+![a2ui](docs/img/a2ui_canvas_4.png)
 
 ## Features
 
