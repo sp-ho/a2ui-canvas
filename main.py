@@ -18,7 +18,7 @@ async def get_agent_card():
     """Return the A2A AgentCard."""
     return {
         "protocolVersion": "0.3.0",
-        "name": "A2UI v0.9 Demo",
+        "name": "A2UI v0.9 Canvas",
         "description": "Multi-tab Canvas assistant in Gemini Enterprise",
         "url": SERVICE_URL,
         "version": "1.0.0",
@@ -171,11 +171,11 @@ async def handle_a2a_rpc(request: Request):
     # 1. "What can you do?" -> Open the "All Demos" Tab in Canvas
     # ----------------------------------------------------------------------------
     if (
-        "What can you do" in user_text
+        "what can you do" in user_text
         or "what can you demo" in user_text
         or "help" in user_text
     ):
-        reply_text = "I've opened the 'All Demos' tab in the side panel."
+        reply_text = "I've opened the 'All Tools' tab in the side panel."
         a2ui_messages = get_demo_menu_payload(surface_id="demo_menu_panel")
 
     # ----------------------------------------------------------------------------

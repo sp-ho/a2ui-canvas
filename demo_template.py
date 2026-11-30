@@ -31,7 +31,7 @@ def get_demo_menu_payload(surface_id: str = "demo_menu_panel") -> list[dict]:
         {
             "id": "root",
             "component": "Canvas",
-            "cardTitle": "All Demos",
+            "cardTitle": "All Tools",
             "cardDescription": "A2UI v0.9 Component Gallery",
             "cardIcon": "widgets",
             "autoOpen": True,
@@ -52,7 +52,7 @@ def get_demo_menu_payload(surface_id: str = "demo_menu_panel") -> list[dict]:
         {
             "id": "menu_header",
             "component": "MaterialText",
-            "text": "A2UI v0.9 Demos & Tools",
+            "text": "A2UI v0.9 Tools",
             "usageHint": "h2",
         },
         {
@@ -237,7 +237,8 @@ def get_ooto_canvas_payload(
             {
                 "id": "draft_input",
                 "component": "MaterialInput",
-                "text": "Auto-response Body",
+                "label": "Auto-response Body",
+                "placeholder": "Enter your out-of-office message",
                 "value": {"path": "/form/draftMessage"},
                 "type": "text",
             },
@@ -262,7 +263,8 @@ def get_ooto_canvas_payload(
                         "context": {
                             "startDate": {"path": "/form/startDate"},
                             "endDate": {"path": "/form/endDate"},
-                            "coverageContact": {"path": "/form/coverageContact"}
+                            "coverageContact": {"path": "/form/coverageContact"},
+                            "draftMessage": {"path": "/form/draftMessage"}
                         },
                     }
                 },
