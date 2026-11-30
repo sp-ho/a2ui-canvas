@@ -122,51 +122,6 @@ A2UI can be combined with LangGraph to separate agent orchestration from UI gene
 +-----------------------------+
 ```
 
-## Portable architecture - Standalone frontend
-
-Extended architecture — LangGraph + A2UI
-
-A2UI can be combined with LangGraph to separate agent orchestration from UI generation.
-
-```text
-+-----------------------------+
-|        Frontend             |
-|                             |
-| Gemini Enterprise / Angular |
-| A2UI Component Renderer     |
-+--------------+--------------+
-               |
-               | User prompts / UI actions
-               |
-+--------------v--------------+
-|        FastAPI              |
-|        API Layer            |
-+--------------+--------------+
-               |
-               v
-+-----------------------------+
-|        LangGraph            |
-|                             |
-|  Planner Node               |
-|  Tool Execution Node        |
-|  Response Node              |
-|  A2UI Generation Node       |
-|                             |
-|  State Management           |
-|  Conditional Routing        |
-|  Human-in-the-loop          |
-+--------------+--------------+
-               |
-               v
-+-----------------------------+
-|        Agent Services       |
-|                             |
-| Out-of-Office Planner       |
-| Flight Information          |
-| External APIs and Tools     |
-+-----------------------------+
-```
-
 ## Portable architecture — Standalone frontend
 
 The same FastAPI backend can potentially serve multiple frontend applications.
