@@ -83,6 +83,7 @@ The launcher also includes a Forms & Inputs entry as a demo placeholder; its com
 
 A2UI can be combined with LangGraph to separate agent orchestration from UI generation.
 
+```text
 +-----------------------------+
 |        Frontend             |
 |                             |
@@ -119,7 +120,7 @@ A2UI can be combined with LangGraph to separate agent orchestration from UI gene
 | Flight Information          |
 | External APIs and Tools     |
 +-----------------------------+
-
+```
 
 ## Portable architecture - Standalone frontend
 
@@ -127,6 +128,7 @@ Extended architecture — LangGraph + A2UI
 
 A2UI can be combined with LangGraph to separate agent orchestration from UI generation.
 
+```text
 +-----------------------------+
 |        Frontend             |
 |                             |
@@ -163,11 +165,13 @@ A2UI can be combined with LangGraph to separate agent orchestration from UI gene
 | Flight Information          |
 | External APIs and Tools     |
 +-----------------------------+
+```
 
 ## Portable architecture — Standalone frontend
 
 The same FastAPI backend can potentially serve multiple frontend applications.
 
+```text
 Angular Frontend
        |
        | A2A / REST / WebSocket
@@ -189,7 +193,7 @@ A2A Integration
        |
        v
 A2UI Canvas Renderer
-
+```
 
 ### Protocol and catalog
 
